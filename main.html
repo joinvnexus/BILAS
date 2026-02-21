@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বিলাস - ট্রেন্ডি ফ্যাশন আপনার হাতের মুঠোয়</title>
+    <!-- SEO মেটা ট্যাগস -->
+    <meta name="description" content="বিলাসে স্বাগতম! ঈদ কালেকশন, ব্লেজার, টি-শার্ট সহ ট্রেন্ডি ফ্যাশন আইটেম কিনুন সাশ্রয়ী মূল্যে।">
+    <meta name="keywords" content="ফ্যাশন, বিলাস, ঈদ আউটফিট, ব্লেজার, টি-শার্ট, নারী ফ্যাশন, পুরুষ ফ্যাশন">
+    <!-- ফন্ট ও লাইব্রেরি -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Roboto (ইংরেজি) & SolaimanLipi (বাংলা) - SolaimanLipi এর জন্য System Font ব্যবহার করব, কারণ এটি Google Fonts এ নেই -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (ফ্রি ভার্সন) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Swiper.js (স্লাইডারের জন্য) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* === রুট ভেরিয়েবল ও গ্লোবাল স্টাইল === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'SolaimanLipi', Arial, sans-serif; /* বাংলা ও ইংরেজি উভয়ের জন্য */
+            color: #333;
+            background-color: #f9f9f9;
+            line-height: 1.6;
+            scroll-behavior: smooth; /* মসৃণ স্ক্রোল */
+        }
+
+        :root {
+            --primary-green: #4CAF50;      /* গ্রিন - ফ্রেশনেস */
+            --secondary-gold: #D4AF37;     /* গোল্ড/পিঙ্কের পরিবর্তে গোল্ড (এলিগেন্ট) */
+            --accent-pink: #FF6B8B;        /* পিঙ্ক টাচ */
+            --neutral-white: #FFFFFF;
+            --neutral-gray: #f4f4f4;
+            --text-dark: #222222;
+            --text-light: #666666;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+            position: relative;
+            font-weight: 700;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-green);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* বাটন স্টাইল */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background-color: #3d9c42; /* ডার্ক গ্রিন */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        /* === স্টিকি নেভিগেশন বার === */
+        #navbar {
+            background-color: var(--neutral-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--secondary-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: 10px 0;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        .nav-link:hover {
+            color: var(--primary-green);
+        }
+
+        /* ড্রপডাউন মেনু */
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 180px;
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 100;
+            padding: 10px 0;
+        }
+        .dropdown-content a {
+            display: block;
+            padding: 8px 15px;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+        .dropdown-content a:hover {
+            background-color: var(--neutral-gray);
+            color: var(--primary-green);
+            padding-left: 20px;
+        }
+        .nav-item:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-icons a {
+            font-size: 1.3rem;
+            position: relative;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+        .nav-icons a:hover {
+            color: var(--primary-green);
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-pink);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* মোবাইল মেনু */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            transition: left 0.3s ease;
+            z-index: 999;
+        }
+        .mobile-menu.active {
+            left: 0;
+        }
+        .mobile-menu ul {
+            list-style: none;
+        }
+        .mobile-menu li {
+            margin-bottom: 15px;
+        }
+        .mobile-menu a {
+            font-size: 1.2rem;
+            display: block;
+            padding: 5px 0;
+        }
+        .mobile-dropdown-content {
+            padding-left: 20px;
+            margin-top: 10px;
+            display: none;
+        }
+        .mobile-dropdown.active .mobile-dropdown-content {
+            display: block;
+        }
+
+        /* === হিরো সেকশন (স্লাইডার) === */
+        .hero {
+            padding: 0;
+            background-color: var(--neutral-gray);
+        }
+        .hero-swiper {
+            width: 100%;
+            height: 90vh;
+            min-height: 600px;
+        }
+        .hero-swiper .swiper-slide {
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-swiper .swiper-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3); /* ওভারলে */
+        }
+        .hero-content {
+            position: relative;
+            color: white;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+        .hero-content .btn {
+            font-size: 1.2rem;
+            padding: 15px 40px;
+        }
+
+        /* === প্রোডাক্ট শোকেস সেকশন === */
+        .product-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* ডেস্কটপে ৩ কলাম */
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-image img {
+            transform: scale(1.1); /* জুম ইফেক্ট */
+        }
+
+        /* হোভারে ফ্লিপ ইফেক্ট (২য় ইমেজ) */
+        .product-image .secondary-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .product-card:hover .product-image .secondary-img {
+            opacity: 1;
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            transition: bottom 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+        }
+        .product-card:hover .quick-view {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        .product-price del {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-right: 8px;
+            font-weight: 400;
+        }
+        .add-to-cart {
+            background: var(--secondary-gold);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-weight: 700;
+        }
+        .add-to-cart:hover {
+            background: #c9a52e;
+        }
+
+        /* কুইক ভিউ মোডাল */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            text-align: center;
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* === অ্যাবাউট সেকশন === */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        .about-content p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        .contact-info {
+            margin-top: 20px;
+        }
+        .contact-info div {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-info i {
+            color: var(--primary-green);
+            width: 25px;
+        }
+        .map {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* === টেস্টিমোনিয়াল/প্রমো সেকশন === */
+        .testimonial-swiper {
+            padding: 20px 0 40px;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 10px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        .customer-name {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+        .offer-badge {
+            background: linear-gradient(135deg, var(--accent-pink), var(--secondary-gold));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* === কন্টাক্ট/ফর্ম সেকশন === */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .form-submit {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+            width: 100%;
+        }
+        .form-submit:hover {
+            background: #3d9c42;
+        }
+        .form-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            background: var(--secondary-gold);
+            transform: translateY(-5px);
+        }
+
+        /* === ফুটার === */
+        footer {
+            background: #222;
+            color: #aaa;
+            padding: 40px 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+        .footer-col a {
+            color: #aaa;
+            transition: var(--transition);
+        }
+        .footer-col a:hover {
+            color: var(--primary-green);
+            padding-left: 5px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-green);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: var(--secondary-gold);
+            transform: translateY(-5px);
+        }
+
+        /* === রেসপনসিভ ডিজাইন === */
+        @media screen and (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr); /* ট্যাবে ২ কলাম */
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero-swiper {
+                height: 70vh;
+                min-height: 500px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .map {
+                order: -1;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .product-grid {
+                grid-template-columns: 1fr; /* মোবাইলে ১ কলাম */
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-swiper {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- স্টিকি নেভিগেশন বার -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">বিলাস<span>.</span></a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">হোম</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#products" class="nav-link">প্রোডাক্টস <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#"><i class="fas fa-female"></i> নারী কালেকশন</a>
+                        <a href="#"><i class="fas fa-male"></i> পুরুষ কালেকশন</a>
+                        <a href="#"><i class="fas fa-lipstick"></i> কসমেটিক্স</a>
+                        <a href="#"><i class="fas fa-child"></i> কিডস ওয়্যার</a>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="#about" class="nav-link">অ্যাবাউট</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">কন্টাক্ট</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- মোবাইল মেনু -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home">হোম</a></li>
+            <li class="mobile-dropdown">
+                <a href="#" class="mobile-dropdown-toggle">প্রোডাক্টস <i class="fas fa-chevron-down"></i></a>
+                <div class="mobile-dropdown-content">
+                    <a href="#">নারী কালেকশন</a>
+                    <a href="#">পুরুষ কালেকশন</a>
+                    <a href="#">কসমেটিক্স</a>
+                    <a href="#">কিডস ওয়্যার</a>
+                </div>
+            </li>
+            <li><a href="#about">অ্যাবাউট</a></li>
+            <li><a href="#contact">কন্টাক্ট</a></li>
+        </ul>
+    </div>
+
+    <!-- হিরো সেকশন (স্লাইডার) -->
+    <section class="hero" id="home">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" style="background-image: url('https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+                    <div class="hero-content">
+                        <h1>ঈদ কালেকশন ২০২৫</h1>
+                        <p>আড়ম্বরপূর্ণ আউটফিটস আপনার জন্য</p>
+                        <a href="#" class="btn">শপ নাউ <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('https://images.pexels.com/photos/325876/pexels-photo-325876.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+                    <div class="hero-content">
+                        <h1>স্টাইলিশ ব্লেজার</h1>
+                        <p>অফিস লুক সম্পূর্ণ করুন</p>
+                        <a href="#" class="btn">শপ নাউ <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('https://images.pexels.com/photos/291762/pexels-photo-291762.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+                    <div class="hero-content">
+                        <h1>নারী ফ্যাশন</h1>
+                        <p>ট্রেন্ডি লেডিস কালেকশন</p>
+                        <a href="#" class="btn">শপ নাউ <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </section>
+
+    <!-- প্রোডাক্ট শোকেস সেকশন -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">ফিচার্ড প্রোডাক্টস</h2>
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">সবগুলো</button>
+                <button class="filter-btn" data-filter="women">নারী</button>
+                <button class="filter-btn" data-filter="men">পুরুষ</button>
+                <button class="filter-btn" data-filter="cosmetics">কসমেটিক্স</button>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <!-- প্রোডাক্ট ১ (নারী) -->
+                <div class="product-card" data-category="women">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/1759622/pexels-photo-1759622.jpeg?auto=compress&cs=tinysrgb&w=600" alt="স্টাইলিশ লেডিস ড্রেস" class="main-img">
+                        <img src="https://images.pexels.com/photos/1381551/pexels-photo-1381551.jpeg?auto=compress&cs=tinysrgb&w=600" alt="স্টাইলিশ লেডিস ড্রেস ব্যাক ভিউ" class="secondary-img">
+                        <button class="quick-view" data-product="লেডিস ড্রেস"><i class="fas fa-eye"></i> কুইক ভিউ</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>স্টাইলিশ লেডিস কালেকশন</h3>
+                        <div class="product-price">
+                            <del>৳৩,৫০০</del> ৳২,৯৯০
+                        </div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> অ্যাড টু কার্ট</button>
+                    </div>
+                </div>
+                <!-- প্রোডাক্ট ২ (পুরুষ) -->
+                <div class="product-card" data-category="men">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/2203801/pexels-photo-2203801.jpeg?auto=compress&cs=tinysrgb&w=600" alt="মেনস ব্লেজার">
+                        <img src="https://images.pexels.com/photos/2861975/pexels-photo-2861975.jpeg?auto=compress&cs=tinysrgb&w=600" alt="মেনস ব্লেজার সাইড ভিউ" class="secondary-img">
+                        <button class="quick-view" data-product="মেনস ব্লেজার"><i class="fas fa-eye"></i> কুইক ভিউ</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>প্রিমিয়াম মেনস ব্লেজার</h3>
+                        <div class="product-price">৳৪,৫০০</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> অ্যাড টু কার্ট</button>
+                    </div>
+                </div>
+                <!-- প্রোডাক্ট ৩ (কসমেটিক্স) -->
+                <div class="product-card" data-category="cosmetics">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/6654413/pexels-photo-6654413.jpeg?auto=compress&cs=tinysrgb&w=600" alt="লিপস্টিক কালেকশন">
+                        <img src="https://images.pexels.com/photos/2533266/pexels-photo-2533266.jpeg?auto=compress&cs=tinysrgb&w=600" alt="মেকআপ প্যালেট" class="secondary-img">
+                        <button class="quick-view" data-product="কসমেটিক্স সেট"><i class="fas fa-eye"></i> কুইক ভিউ</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>গ্ল্যামারাস কসমেটিক্স সেট</h3>
+                        <div class="product-price">
+                            <del>৳২,২০০</del> ৳১,৭৯৯
+                        </div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> অ্যাড টু কার্ট</button>
+                    </div>
+                </div>
+                <!-- প্রোডাক্ট ৪ (নারী) -->
+                <div class="product-card" data-category="women">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/1036622/pexels-photo-1036622.jpeg?auto=compress&cs=tinysrgb&w=600" alt="লেডিস টপ">
+                        <img src="https://images.pexels.com/photos/2072816/pexels-photo-2072816.jpeg?auto=compress&cs=tinysrgb&w=600" alt="লেডিস টপ মডেল" class="secondary-img">
+                        <button class="quick-view" data-product="লেডিস টপ"><i class="fas fa-eye"></i> কুইক ভিউ</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>ট্রেন্ডি উইমেনস টপ</h3>
+                        <div class="product-price">৳১,২০০</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> অ্যাড টু কার্ট</button>
+                    </div>
+                </div>
+                <!-- প্রোডাক্ট ৫ (পুরুষ) -->
+                <div class="product-card" data-category="men">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/325895/pexels-photo-325895.jpeg?auto=compress&cs=tinysrgb&w=600" alt="মেনস টি-শার্ট">
+                        <img src="https://images.pexels.com/photos/326275/pexels-photo-326275.jpeg?auto=compress&cs=tinysrgb&w=600" alt="মেনস টি-শার্ট স্টাইল" class="secondary-img">
+                        <button class="quick-view" data-product="মেনস টি-শার্ট"><i class="fas fa-eye"></i> কুইক ভিউ</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>কটন টি-শার্ট (প্যাক অফ ২)</h3>
+                        <div class="product-price">৳১,৫০০</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> অ্যাড টু কার্ট</button>
+                    </div>
+                </div>
+                <!-- প্রোডাক্ট ৬ (কসমেটিক্স) -->
+                <div class="product-card" data-category="cosmetics">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/1926636/pexels-photo-1926636.jpeg?auto=compress&cs=tinysrgb&w=600" alt="পারফিউম">
+                        <img src="https://images.pexels.com/photos/1072561/pexels-photo-1072561.jpeg?auto=compress&cs=tinysrgb&w=600" alt="পারফিউম বক্স" class="secondary-img">
+                        <button class="quick-view" data-product="পারফিউম"><i class="fas fa-eye"></i> কুইক ভিউ</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>লাক্সারি পারফিউম</h3>
+                        <div class="product-price">৳২,৮০০</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> অ্যাড টু কার্ট</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- কুইক ভিউ মোডাল -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="modalImage" src="" alt="" style="width: 100%; margin-bottom: 20px;">
+            <h3 id="modalTitle"></h3>
+            <p id="modalPrice"></p>
+            <button class="add-to-cart">অ্যাড টু কার্ট</button>
+        </div>
+    </div>
+
+    <!-- অ্যাবাউট সেকশন -->
+    <section id="about" style="background: var(--neutral-gray);">
+        <div class="container">
+            <h2 class="section-title">আমাদের সম্পর্কে</h2>
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>বিলাসের গল্প</h3>
+                    <p>২০২০ সালে যাত্রা শুরু, বিলাস ফ্যাশন প্রেমীদের জন্য ট্রেন্ডি ও কোয়ালিটিফুল পোশাক নিয়ে আসার প্রত্যয় নিয়ে কাজ করছে। আমরা বিশ্বাস করি, ফ্যাশন সবার জন্য হওয়া উচিত - আরামদায়ক, সাশ্রয়ী এবং স্টাইলিশ।</p>
+                    <p>আমাদের সংগ্রহে রয়েছে নারী, পুরুষ ও শিশুদের জন্য আধুনিক পোশাক, সেইসাথে প্রিমিয়াম কসমেটিক্স। গ্রাহক সন্তুষ্টিই আমাদের মূল চালিকা শক্তি।</p>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> ১২৩, গুলশান অ্যাভিনিউ, ঢাকা-১২১২</div>
+                        <div><i class="fas fa-phone-alt"></i> +৮৮০ ১২৩৪-৫৬৭৮৯০</div>
+                        <div><i class="fas fa-envelope"></i> info@bilasfashion.com</div>
+                    </div>
+                </div>
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.835522108724!2d90.402666314456!3d23.79215839320169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70c15ea1de1%3A0x97856381e88fb311!2sGulshan%20Avenue%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1620000000000!5m2!1sen!2sbd" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- টেস্টিমোনিয়াল/প্রমো সেকশন -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">গ্রাহক রিভিউ ও অফার</h2>
+            <div class="swiper testimonial-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <span class="offer-badge">১০% ডিসকাউন্ট</span>
+                            <p>"বিলাস থেকে কেনা ব্লেজারটা অসাধারণ! কোয়ালিটি আর ফিটিং ছিল একদম পারফেক্ট। ডেলিভারিও সময়মতো পেয়েছি।"</p>
+                            <div class="customer-name">- সারা হোসেন</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <span class="offer-badge">স্পেশাল অফার</span>
+                            <p>"ঈদ কালেকশন ছিল অসাধারণ। পরিবারের সবার জন্য একসাথে শপিং করে ফেললাম। ভেরিফাইড প্রোডাক্ট পাব বলে আগে থেকেই বিশ্বাস ছিল।"</p>
+                            <div class="customer-name">- রাকিব হাসান</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <span class="offer-badge">ফ্রি শিপিং</span>
+                            <p>"কসমেটিক্স সেটটা উপহার হিসেবে নিয়েছিলাম, প্যাকেজিং ছিল দারুণ। আমার বান্ধবীর খুব পছন্দ হয়েছে। ধন্যবাদ বিলাস টিম।"</p>
+                            <div class="customer-name">- নিশাত তাবাসসুম</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- কন্টাক্ট/ফর্ম সেকশন -->
+    <section id="contact" style="background: var(--neutral-gray);">
+        <div class="container">
+            <h2 class="section-title">যোগাযোগ করুন</h2>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="আপনার নাম" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="আপনার ইমেইল" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="আপনার বার্তা" required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">বার্তা পাঠান</button>
+                        <div class="form-message" id="formMessage"></div>
+                    </form>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 20px;">আমাদের সাথে থাকুন</h3>
+                    <p style="margin-bottom: 20px;">সোশ্যাল মিডিয়ায় আমাদের ফলো করুন এবং নতুন কালেকশনের আপডেট পান।</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>বিলাস</h4>
+                    <p>ট্রেন্ডি ফ্যাশন আপনার হাতের মুঠোয়। গুণগত মান ও স্টাইলের প্রতিশ্রুতি।</p>
+                </div>
+                <div class="footer-col">
+                    <h4>দ্রুত লিংক</h4>
+                    <ul>
+                        <li><a href="#home">হোম</a></li>
+                        <li><a href="#products">প্রোডাক্টস</a></li>
+                        <li><a href="#about">অ্যাবাউট</a></li>
+                        <li><a href="#contact">কন্টাক্ট</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>সাহায্য</h4>
+                    <ul>
+                        <li><a href="#">প্রাইভেসি পলিসি</a></li>
+                        <li><a href="#">টার্মস & কন্ডিশনস</a></li>
+                        <li><a href="#">রিটার্ন পলিসি</a></li>
+                        <li><a href="#">এফএকিউ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; ২০২৫ বিলাস। সর্বস্বত্ব সংরক্ষিত। ডিজাইন ও ডেভেলপমেন্ট: আপনার নির্দেশনায়।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ব্যাক টু টপ বাটন -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- স্ক্রিপ্ট (Swiper.js এবং কাস্টম JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // ইনিশিয়ালাইজেশন ও সব ফাংশনালিটি
+        document.addEventListener('DOMContentLoaded', function() {
+            // ১. হিরো স্লাইডার (Swiper)
+            const heroSwiper = new Swiper('.hero-swiper', {
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+            });
+
+            // ২. টেস্টিমোনিয়াল স্লাইডার
+            const testimonialSwiper = new Swiper('.testimonial-swiper', {
+                loop: true,
+                autoplay: {
+                    delay: 4000,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                slidesPerView: 1,
+                spaceBetween: 20,
+                breakpoints: {
+                    768: {
+                        slidesPerView: 2,
+                    },
+                    992: {
+                        slidesPerView: 3,
+                    },
+                },
+            });
+
+            // ৩. মোবাইল মেনু টগল
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileDropdownToggle = document.querySelector('.mobile-dropdown-toggle');
+
+            hamburger.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                hamburger.innerHTML = mobileMenu.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+
+            // মোবাইল ড্রপডাউন
+            if (mobileDropdownToggle) {
+                mobileDropdownToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const parent = e.target.closest('.mobile-dropdown');
+                    parent.classList.toggle('active');
+                });
+            }
+
+            // ৪. প্রোডাক্ট ফিল্টার
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // অ্যাকটিভ ক্লাস রিমুভ
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    productCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // ৫. কুইক ভিউ মোডাল
+            const modal = document.getElementById('quickViewModal');
+            const modalClose = document.querySelector('.modal-close');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalPrice = document.getElementById('modalPrice');
+            const quickViewBtns = document.querySelectorAll('.quick-view');
+
+            quickViewBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const card = e.target.closest('.product-card');
+                    const imgSrc = card.querySelector('.main-img').src;
+                    const title = card.querySelector('.product-info h3').innerText;
+                    const price = card.querySelector('.product-price').innerHTML;
+
+                    modalImage.src = imgSrc;
+                    modalTitle.innerText = title;
+                    modalPrice.innerHTML = price;
+
+                    modal.classList.add('active');
+                });
+            });
+
+            modalClose.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+
+            // ৬. অ্যাড টু কার্ট ফাংশন (লোকাল স্টোরেজ সিমুলেশন)
+            const addToCartBtns = document.querySelectorAll('.add-to-cart');
+            const cartCount = document.querySelector('.cart-count');
+            let count = 0;
+
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    count++;
+                    cartCount.innerText = count;
+                    alert('প্রোডাক্ট কার্টে যুক্ত হয়েছে!');
+                });
+            });
+
+            // ৭. ফর্ম সাবমিট (সিমুলেশন)
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formMessage.innerText = 'ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।';
+                formMessage.className = 'form-message success';
+                contactForm.reset();
+
+                // ৩ সেকেন্ড পর মেসেজ হাইড
+                setTimeout(() => {
+                    formMessage.innerText = '';
+                    formMessage.className = 'form-message';
+                }, 5000);
+            });
+
+            // ৮. ব্যাক টু টপ বাটন
+            const backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // ৯. স্ক্রোল রিভিল অ্যানিমেশন (ছোট্ট উদাহরণ)
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                section.style.opacity = 0;
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+
+        });
+    </script>
+</body>
+</html>
